@@ -1,0 +1,151 @@
+@use './variables' as *;
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:root,
+[data-theme='light'] {
+  --color-primary: #{theme-color($light-theme, 'primary')};
+  --color-primary-hover: #{theme-color($light-theme, 'primary-hover')};
+  --color-secondary: #{theme-color($light-theme, 'secondary')};
+  --color-success: #{theme-color($light-theme, 'success')};
+  --color-danger: #{theme-color($light-theme, 'danger')};
+  --color-warning: #{theme-color($light-theme, 'warning')};
+  --color-info: #{theme-color($light-theme, 'info')};
+  
+  --bg-primary: #{theme-color($light-theme, 'bg-primary')};
+  --bg-secondary: #{theme-color($light-theme, 'bg-secondary')};
+  --bg-tertiary: #{theme-color($light-theme, 'bg-tertiary')};
+  
+  --text-primary: #{theme-color($light-theme, 'text-primary')};
+  --text-secondary: #{theme-color($light-theme, 'text-secondary')};
+  --text-muted: #{theme-color($light-theme, 'text-muted')};
+  --text-inverse: #{theme-color($light-theme, 'text-inverse')};
+  
+  --border-color: #{theme-color($light-theme, 'border-color')};
+  --border-color-hover: #{theme-color($light-theme, 'border-color-hover')};
+  
+  --shadow-sm: #{theme-color($light-theme, 'shadow-sm')};
+  --shadow-md: #{theme-color($light-theme, 'shadow-md')};
+  --shadow-lg: #{theme-color($light-theme, 'shadow-lg')};
+  
+  --status-pending: #{theme-color($light-theme, 'status-pending')};
+  --status-approved: #{theme-color($light-theme, 'status-approved')};
+  --status-rejected: #{theme-color($light-theme, 'status-rejected')};
+  --status-draft: #{theme-color($light-theme, 'status-draft')};
+  
+  --priority-normal: #{theme-color($light-theme, 'priority-normal')};
+  --priority-urgent: #{theme-color($light-theme, 'priority-urgent')};
+  
+  --color-surface: #{theme-color($light-theme, 'bg-primary')};
+  --color-background: #{theme-color($light-theme, 'bg-secondary')};
+  --color-text-tertiary: #{theme-color($light-theme, 'text-muted')};
+  
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  --border-radius-sm: 0.25rem;
+  --border-radius-md: 0.5rem;
+  --border-radius-lg: 0.75rem;
+  --border-radius-xl: 1rem;
+}
+
+[data-theme='dark'] {
+  --color-primary: #{theme-color($dark-theme, 'primary')};
+  --color-primary-hover: #{theme-color($dark-theme, 'primary-hover')};
+  --color-secondary: #{theme-color($dark-theme, 'secondary')};
+  --color-success: #{theme-color($dark-theme, 'success')};
+  --color-danger: #{theme-color($dark-theme, 'danger')};
+  --color-warning: #{theme-color($dark-theme, 'warning')};
+  --color-info: #{theme-color($dark-theme, 'info')};
+  
+  --bg-primary: #{theme-color($dark-theme, 'bg-primary')};
+  --bg-secondary: #{theme-color($dark-theme, 'bg-secondary')};
+  --bg-tertiary: #{theme-color($dark-theme, 'bg-tertiary')};
+  
+  --text-primary: #{theme-color($dark-theme, 'text-primary')};
+  --text-secondary: #{theme-color($dark-theme, 'text-secondary')};
+  --text-muted: #{theme-color($dark-theme, 'text-muted')};
+  --text-inverse: #{theme-color($dark-theme, 'text-inverse')};
+  
+  --border-color: #{theme-color($dark-theme, 'border-color')};
+  --border-color-hover: #{theme-color($dark-theme, 'border-color-hover')};
+  
+  --shadow-sm: #{theme-color($dark-theme, 'shadow-sm')};
+  --shadow-md: #{theme-color($dark-theme, 'shadow-md')};
+  --shadow-lg: #{theme-color($dark-theme, 'shadow-lg')};
+  
+  --status-pending: #{theme-color($dark-theme, 'status-pending')};
+  --status-approved: #{theme-color($dark-theme, 'status-approved')};
+  --status-rejected: #{theme-color($dark-theme, 'status-rejected')};
+  --status-draft: #{theme-color($dark-theme, 'status-draft')};
+  
+  --priority-normal: #{theme-color($dark-theme, 'priority-normal')};
+  --priority-urgent: #{theme-color($dark-theme, 'priority-urgent')};
+  
+  --color-surface: #{theme-color($dark-theme, 'bg-secondary')};
+  --color-background: #{theme-color($dark-theme, 'bg-tertiary')};
+  --color-text-tertiary: #{theme-color($dark-theme, 'text-muted')};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-primary: #{theme-color($dark-theme, 'primary')};
+    --color-primary-hover: #{theme-color($dark-theme, 'primary-hover')};
+    --color-secondary: #{theme-color($dark-theme, 'secondary')};
+    --color-success: #{theme-color($dark-theme, 'success')};
+    --color-danger: #{theme-color($dark-theme, 'danger')};
+    --color-warning: #{theme-color($dark-theme, 'warning')};
+    --color-info: #{theme-color($dark-theme, 'info')};
+    
+    --bg-primary: #{theme-color($dark-theme, 'bg-primary')};
+    --bg-secondary: #{theme-color($dark-theme, 'bg-secondary')};
+    --bg-tertiary: #{theme-color($dark-theme, 'bg-tertiary')};
+    
+    --text-primary: #{theme-color($dark-theme, 'text-primary')};
+    --text-secondary: #{theme-color($dark-theme, 'text-secondary')};
+    --text-muted: #{theme-color($dark-theme, 'text-muted')};
+    --text-inverse: #{theme-color($dark-theme, 'text-inverse')};
+    
+    --border-color: #{theme-color($dark-theme, 'border-color')};
+    --border-color-hover: #{theme-color($dark-theme, 'border-color-hover')};
+    
+    --shadow-sm: #{theme-color($dark-theme, 'shadow-sm')};
+    --shadow-md: #{theme-color($dark-theme, 'shadow-md')};
+    --shadow-lg: #{theme-color($dark-theme, 'shadow-lg')};
+    
+    --status-pending: #{theme-color($dark-theme, 'status-pending')};
+    --status-approved: #{theme-color($dark-theme, 'status-approved')};
+    --status-rejected: #{theme-color($dark-theme, 'status-rejected')};
+    --status-draft: #{theme-color($dark-theme, 'status-draft')};
+    
+    --priority-normal: #{theme-color($dark-theme, 'priority-normal')};
+    --priority-urgent: #{theme-color($dark-theme, 'priority-urgent')};
+    
+    --color-surface: #{theme-color($dark-theme, 'bg-secondary')};
+    --color-background: #{theme-color($dark-theme, 'bg-tertiary')};
+    --color-text-tertiary: #{theme-color($dark-theme, 'text-muted')};
+  }
+}
+
