@@ -4,10 +4,11 @@ import type {
   UpdateStatusResponse,
   UpdateStatusPayload,
 } from './type';
+import { API_BASE_URL } from '@constants/api';
 
 export const itemApi = createApi({
   reducerPath: 'itemApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'http://localhost:3001/api/v1' }),
+  baseQuery: fetchBaseQuery({ baseUrl: API_BASE_URL }),
   tagTypes: ['Announcement'],
   endpoints: (builder) => ({
     getAnnouncementById: builder.query<GetAnnouncementByIdResponse, number>({

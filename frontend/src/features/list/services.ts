@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { Announcement, GetAnnouncementsResponse, GetAnnouncementsParams, ApproveRejectResponse } from './type';
+import { API_BASE_URL } from '@constants/api';
 
 export type { Announcement, GetAnnouncementsResponse, GetAnnouncementsParams, ApproveRejectResponse } from './type';
 
@@ -7,7 +8,7 @@ export type { Announcement, GetAnnouncementsResponse, GetAnnouncementsParams, Ap
 export const announcementsApi = createApi({
   reducerPath: 'announcementsApi',
   baseQuery: fetchBaseQuery({ 
-    baseUrl: 'http://localhost:3001/api/v1',
+    baseUrl: API_BASE_URL,
     paramsSerializer: (params) => {
       const searchParams = new URLSearchParams();
       
