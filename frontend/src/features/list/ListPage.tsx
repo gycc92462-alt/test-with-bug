@@ -4,8 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { useGetAnnouncementsQuery } from './services';
 import { useDebounce } from '@/hooks/useDebounce';
 import { 
-  setPage, 
-  resetFilters, 
+  setPage,
   selectFilters,
   setSearch,
   setStatuses,

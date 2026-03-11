@@ -1,6 +1,4 @@
 import type { FC } from 'react';
-import { useAppDispatch } from '@/store/hooks';
-import { resetFilters } from '../../slice';
 import SearchFilter from './SearchFilter';
 import StatusFilter from './StatusFilter';
 import CategoryFilter from './CategoryFilter';
@@ -10,8 +8,6 @@ import SortFilter from './SortFilter';
 import styles from './Filters.module.scss';
 
 const Filters: FC = () => {
-  const dispatch = useAppDispatch();
-
   return (
     <div className={styles.filters}>
       <div className={styles.filters__section}>

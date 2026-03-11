@@ -1,6 +1,4 @@
 import { useState, type FC } from 'react';
-import { useAppDispatch } from '@/store/hooks';
-import { resetFilters } from '../../slice';
 import StatusFilter from '../Filters/StatusFilter';
 import CategoryFilter from '../Filters/CategoryFilter';
 import PriorityFilter from '../Filters/PriorityFilter';
@@ -8,7 +6,6 @@ import PriceFilter from '../Filters/PriceFilter';
 import styles from './FiltersSidebar.module.scss';
 
 const FiltersSidebar: FC = () => {
-  const dispatch = useAppDispatch();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
